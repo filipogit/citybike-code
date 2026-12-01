@@ -40,4 +40,17 @@ public class PriceCalculatorTests
         // Assert
         Assert.Equal(250m, price);
     }
+
+    [Fact]
+    public void Calculate_61Seconds_Returns15()
+    {
+        // Arrange
+        int seconds = 61;
+
+        // Act
+        decimal price = _calculator.Calculate(seconds);
+
+        // Assert
+        Assert.Equal(15m, price);
+    }
 }
