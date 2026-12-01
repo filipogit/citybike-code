@@ -53,4 +53,10 @@ public class PriceCalculatorTests
         // Assert
         Assert.Equal(15m, price);
     }
+
+    [Fact]
+    public void Calculate_NegativeSeconds_ThrowsArgumentOutOfRangeException()
+    {
+        Assert.Throws<ArgumentOutOfRangeException>(() => _calculator.Calculate(-1));
+    }
 }
