@@ -76,4 +76,17 @@ public class PriceCalculatorTests
 
         Assert.Equal((decimal)expectedPrice, price);
     }
+
+    [Fact]
+    public void Calculate_MaxIntSeconds_ReturnsMaxPrice250()
+    {
+        // Arrange
+        int seconds = int.MaxValue;
+
+        // Act
+        decimal price = _calculator.Calculate(seconds);
+
+        // Assert
+        Assert.Equal(250m, price);
+    }
 }
